@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Search Page</h2>
+
+<input id="search">
+<button onclick="go()">Search</button>
+
+<h3 id="result"></h3>
+
+<script>
+function go() {
+    let value = document.getElementById("search").value;
+
+    // Simulamos reflected XSS (vulnerable)
+    document.getElementById("result").innerHTML = "Result: " + value;
+
+    // SECURE VERSION
+// document.getElementById("result").textContent = "Result: " + value;
+}
+</script>
+
+</body>
+</html>
